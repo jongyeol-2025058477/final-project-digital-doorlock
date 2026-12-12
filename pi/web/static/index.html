@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>원격 도어락</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>원격 도어락</h1>
+    <section class="panel camera" aria-label="현관 영상">
+      <div class="video">
+        <img id="camera" alt="현관 카메라 영상" hidden>
+        <p id="video-placeholder">현관 영상</p>
+      </div>
+      <p id="video-status" class="connection" role="status">영상 연결 확인 중</p>
+    </section>
+    <section class="panel controls" aria-label="도어락 제어">
+      <div class="state-row">
+        <strong id="door-state" role="status">현재 상태 확인 불가</strong>
+        <span id="serial-status" class="connection">시리얼 연결 확인 필요</span>
+      </div>
+      <p id="pi-status" class="connection" role="status">Pi 연결 확인 중</p>
+      <div class="buttons">
+        <button id="lock" data-target="LOCKED" disabled>잠금</button>
+        <button id="unlock" data-target="UNLOCKED" disabled>잠금 해제</button>
+      </div>
+      <p id="result" role="status"></p>
+    </section>
+    <section class="panel records" aria-labelledby="alerts-heading">
+      <h2 id="alerts-heading">최근 알림</h2>
+      <p id="no-alerts">아직 새 알림이 없습니다.</p>
+      <ol id="alerts" aria-live="polite" aria-relevant="additions"></ol>
+      <h2>변경 기록</h2>
+      <p id="no-history">변경 기록을 확인 중입니다.</p>
+      <button id="older" class="secondary" hidden>이전 기록</button>
+      <ol id="history"></ol>
+    </section>
+  </main>
+</body>
+</html>
